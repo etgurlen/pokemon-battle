@@ -33,6 +33,9 @@ form.addEventListener("submit", async (event) => {
 		]
 		);
 
+		if (!try1.value.ok && !try2.value.ok) {
+			messagearea.textContent=`Could not find ${pokemon1} or ${pokemon2}`
+		}
 		if (!try1.value.ok) {
 			messagearea.textContent=`Could not find ${pokemon1}`;
 			return;
