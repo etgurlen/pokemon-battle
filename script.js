@@ -16,6 +16,16 @@ form.addEventListener("submit", async (event) => {
 	const pokemon1 = pok1.value.trim().toLowerCase();
 	const pokemon2 = pok2.value.trim().toLowerCase();
 
+	if (!pokemon1 || !pokemon2) {
+		messagearea.textContent = 'Please enter a name for each Pokemon.';
+		return;
+	}
+
+	if (pokemon1 === pokemon2) {
+		messagearea.textContent = 'Please enter two unique Pokemon.';
+		return;
+	}
+
 	pok1.value = ''
 	pok2.value = ''
 
@@ -26,12 +36,22 @@ form.addEventListener("submit", async (event) => {
 		]
 		);
 
+		if (!try1.value.ok) {
+			messagearea.textContent=`Could not find ${pokemon1}`;
+			return;
+		} if (!try2.value.ok) {
+			messagearea.textContent=`Could not find ${pokemon2}`;
+			return;
+		}
+
 		const p1 = await try1.value.json();
 		const p2 = await try2.value.json();
 
+		messagearea.textContent = '';
+
 		createBattle(p1, p2);
 	} catch (err) {
-		console.error(err);
+		messagearea.textContent = "PokeAPI could not be reached."
 	}
 });
 
@@ -119,4 +139,7 @@ function updatecount() {
 
 clearall.addEventListener('click', () => {
 		battlelog.innerHTML = '';
+		messagearea.textContent= '';
+		totalbattles=0;
+		updatecount();
 	});
