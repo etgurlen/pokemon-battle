@@ -1,0 +1,29 @@
+body {
+	font-family: monospace;
+	margin: 25px;
+}
+
+.form-group {
+	margin-bottom: 15px;
+}
+
+.battle-card {
+	border: 1px;
+	padding: 15px;
+	margin: 10px;
+}
+
+.pokemon-container {
+	display: flex;
+	gap: 30px;
+	margin: 10px;
+}
+
+.pokemon-info {
+	text-align: left;
+
+}
+
+.pokemon-info img{
+	width: 96px;
+}
