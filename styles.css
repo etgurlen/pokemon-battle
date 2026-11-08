@@ -8,9 +8,19 @@ body {
 }
 
 .battle-card {
-	border: 1px;
+	display:flex;
+	position: relative;
+	width: 500px;
+	border: 1px solid #d7e2f5;
 	padding: 15px;
 	margin: 10px;
+	background-color: #d7e2f5;
+}
+
+.battle-card button{
+	position:absolute;
+	bottom: 10px;
+	left: 450px;
 }
 
 .pokemon-container {

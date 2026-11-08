@@ -91,7 +91,7 @@ function createBattle(p1, p2) {
 		}
 
 		const typetext = document.createElement('p');
-		typetext.textContent = `Types: ${types}`;
+		typetext.textContent = `Type: ${types}`;
 
 		const statstext = document.createElement('p');
 		statstext.textContent = `Total stats: ${stats}`;
