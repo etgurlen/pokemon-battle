@@ -4,6 +4,9 @@ const form = document.getElementById('battle-form')
 const messagearea = document.getElementById('message-area')
 const battlelog = document.getElementById('battle-log')
 const clearall = document.getElementById('clear-all')
+let battlecount = document.getElementById('battle-count')
+
+let totalbattles = 0
 
 
 
@@ -90,10 +93,14 @@ function createBattle(p1, p2) {
 	removebutton.textContent= "Remove";
 	removebutton.addEventListener('click', () =>{
 		card.remove();
+		totalbattles--;
+		updatecount();
 	});
 
 	card.appendChild(removebutton);
-	battlelog.appendChild(card);
+
+	totalbattles++;
+	updatecount();
 
 	card.appendChild(resulttext);
 	container.appendChild(pokeBlock(p1, type1, stat1, p1wins));
@@ -102,3 +109,14 @@ function createBattle(p1, p2) {
 
 	battlelog.appendChild(card);
 }
+
+function updatecount() {
+	if (totalbattles === 1){
+		battlecount.textContent = `${totalbattles} battle`
+	} else {
+		battlecount.textContent = `${totalbattles} battles`}
+}
+
+clearall.addEventListener('click', () => {
+		battlelog.innerHTML = '';
+	});
