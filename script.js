@@ -2,6 +2,8 @@ const pok1 = document.getElementById('pokemon1')
 const pok2 = document.getElementById('pokemon2')
 const form = document.getElementById('battle-form')
 const messagearea = document.getElementById('message-area')
+const battlelog = document.getElementById('battle-log')
+const clearall = document.getElementById('clear-all')
 
 
 
@@ -83,6 +85,15 @@ function createBattle(p1, p2) {
 
 	const resulttext = document.createElement('h3');
 	resulttext.textContent = result;
+
+	const removebutton = document.createElement('button');
+	removebutton.textContent= "Remove";
+	removebutton.addEventListener('click', () =>{
+		card.remove();
+	});
+
+	card.appendChild(removebutton);
+	battlelog.appendChild(card);
 
 	card.appendChild(resulttext);
 	container.appendChild(pokeBlock(p1, type1, stat1, p1wins));
