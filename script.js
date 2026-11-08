@@ -26,9 +26,6 @@ form.addEventListener("submit", async (event) => {
 		return;
 	}
 
-	pok1.value = ''
-	pok2.value = ''
-
 	try {
 		const [try1, try2] = await Promise.allSettled([
 			fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon1}`),
@@ -53,7 +50,11 @@ form.addEventListener("submit", async (event) => {
 	} catch (err) {
 		messagearea.textContent = "PokeAPI could not be reached."
 	}
+
+	pok1.value = ''
+	pok2.value = ''
 });
+
 
 function createBattle(p1, p2) {
 	const stat1 = p1.stats.reduce((sum, stat)=> sum + stat.base_stat, 0);
@@ -115,6 +116,7 @@ function createBattle(p1, p2) {
 		card.remove();
 		totalbattles--;
 		updatecount();
+		messagearea.textContent='';
 	});
 
 	card.appendChild(removebutton);
@@ -127,7 +129,7 @@ function createBattle(p1, p2) {
 	container.appendChild(pokeBlock(p2, type2, stat2, p2wins));
 	card.appendChild(container);
 
-	battlelog.appendChild(card);
+	battlelog.prepend(card);
 }
 
 function updatecount() {
